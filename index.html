@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050a12">
+  <title>NOOR LUXE MOTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="wordmark" href="#home">NOOR<span>/</span>LUXE</a>
+  <nav>
+    <a href="#home">SHOWROOM</a>
+    <a href="#collection">COLLECTION</a>
+    <a href="#technology">TECHNOLOGY</a>
+  </nav>
+  <a class="top-cta" href="#collection">EXPLORE 20 CARS ↗</a>
+</header>
+
+<main id="home">
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">● AUTOMOTIVE INTELLIGENCE EXPERIENCE</p>
+    <h1>ENGINEERED<br><em>TO INSPIRE.</em></h1>
+    <p class="hero-sub">
+      Twenty icons. One immersive destination.<br>
+      Explore the design, technology and engineering behind extraordinary cars.
+    </p>
+    <a class="primary-cta" href="#collection">ENTER THE SHOWROOM ↓</a>
+  </div>
+  <div class="hero-stamp"><span>NL</span><small>EST. 2026<br>INDIA</small></div>
+  <div class="hero-foot">
+    <span>01 — 20 / CURATED COLLECTION</span>
+    <span>SCROLL TO EXPLORE ↓</span>
+  </div>
+</section>
+
+<section class="showroom" id="collection">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">THE NOOR COLLECTION</p>
+      <h2>CHOOSE YOUR <em>MACHINE.</em></h2>
+    </div>
+    <p class="section-note">Select a vehicle to explore its profile.</p>
+  </div>
+
+  <div class="showroom-grid">
+
+    <aside class="car-rail">
+      <div class="rail-head">
+        <span>COLLECTION</span>
+        <span id="carCount">01 / 20</span>
+      </div>
+      <div id="carList" class="car-list"></div>
+    </aside>
+
+    <div class="vehicle-stage">
+      <div class="stage-topline">
+        <span>● VEHICLE DISPLAY</span>
+        <span id="stageIndex">01 — 20</span>
+      </div>
+
+      <div class="stage-grid"></div>
+      <div class="stage-glow"></div>
+
+      <div class="vehicle-fallback" id="vehicleFallback">
+        <div class="fallback-ring"></div>
+        <div class="fallback-mark">NL <span>/</span> 3D</div>
+        <p>3D VEHICLE MODEL NOT CONNECTED</p>
+        <small>Connect a licensed 3D model to enable real 360° interaction.</small>
+      </div>
+
+      <model-viewer id="carViewer"
+        class="car-viewer"
+        camera-controls
+        auto-rotate
+        rotation-per-second="12deg"
+        shadow-intensity="1"
+        exposure="1"
+        environment-image="neutral">
+      </model-viewer>
+
+      <div class="stage-label">
+        <span class="label-line"></span>
+        <span id="stageBrand">ROLLS-ROYCE</span>
+        <small id="stageModel">PHANTOM</small>
+      </div>
+
+      <div class="stage-controls">
+        <button id="prevCar" class="icon-button">←</button>
+        <button id="nextCar" class="icon-button">→</button>
+      </div>
+
+      <div class="stage-bottom">
+        <span>DRAG TO ROTATE · SCROLL TO ZOOM</span>
+        <span id="modelStatus">MODEL STATUS: PENDING</span>
+      </div>
+    </div>
+
+    <aside class="vehicle-info">
+      <p class="eyebrow">VEHICLE PROFILE</p>
+      <h3 id="vehicleName">ROLLS-ROYCE<br><em>PHANTOM</em></h3>
+      <p id="vehicleDescription" class="vehicle-description"></p>
+
+      <div class="spec-row">
+        <span>CLASS</span>
+        <strong id="vehicleClass">ULTRA LUXURY</strong>
+      </div>
+      <div class="spec-row">
+        <span>ORIGIN</span>
+        <strong id="vehicleOrigin">UNITED KINGDOM</strong>
+      </div>
+
+      <div class="mode-title">EXPLORATION MODES</div>
+      <div class="mode-buttons">
+        <button class="mode-button active" data-mode="exterior">EXTERIOR</button>
+        <button class="mode-button" data-mode="scan">SCAN VIEW</button>
+        <button class="mode-button" data-mode="parts">PARTS GUIDE</button>
+      </div>
+
+      <div id="modeMessage" class="mode-message">
+        Select a mode to explore this vehicle.
+      </div>
+      <div class="parts-list" id="partsList" hidden></div>
+    </aside>
+
+  </div>
+
+  <div class="collection-footer">
+    <span>NOOR LUXE MOTORS</span>
+    <span>20 VEHICLES · ONE EXPERIENCE</span>
+  </div>
+</section>
+
+<section class="technology" id="technology">
+  <p class="eyebrow">BEYOND THE EXTERIOR</p>
+  <h2>SEE THE MACHINE.<br><em>UNDERSTAND THE ENGINEERING.</em></h2>
+  <p>
+    Explore automotive design, engineering and technology.
+    Advanced X-Ray and exploded views require detailed 3D vehicle assets.
+  </p>
+  <div class="tech-tags">
+    <span>360° MODEL VIEW</span>
+    <span>COMPONENT X-RAY</span>
+    <span>EXPLODED VIEW</span>
+    <span>HOLOGRAPHIC UI</span>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <a class="wordmark" href="#home">NOOR<span>/</span>LUXE</a>
+  <span>THE ART OF AUTOMOTIVE ENGINEERING.</span>
+  <small>© 2026 NOOR LUXE MOTORS</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
