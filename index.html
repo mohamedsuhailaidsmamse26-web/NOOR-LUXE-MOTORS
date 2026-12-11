@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOOR LUXE MOTORS | Luxury Reimagined</title>
+  <meta name="description" content="Experience 20 luxury automotive brands in an interactive cinematic showroom.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-logo">NOOR</div>
+    <div class="intro-subtitle">LUXE MOTORS</div>
+    <div class="intro-line"></div>
+  </div>
+
+  <header class="navbar">
+    <a href="#" class="brand">
+      <span>NOOR</span>
+      <small>LUXE MOTORS</small>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#home">HOME</a>
+      <a href="#collection">COLLECTION</a>
+      <a href="#experience">EXPERIENCE</a>
+    </nav>
+
+    <button class="sound-toggle" id="soundToggle">
+      SOUND OFF
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="showroom-background"></div>
+      <div class="hero-overlay"></div>
+
+      <canvas id="carCanvas"></canvas>
+
+      <div class="hero-content">
+        <p class="eyebrow">THE ART OF AUTOMOTIVE EXCELLENCE</p>
+        <h1>BEYOND<br><span>ORDINARY.</span></h1>
+        <p class="hero-description">
+          Discover the world's most extraordinary automobiles.
+        </p>
+
+        <button class="explore-btn" id="exploreBtn">
+          EXPLORE COLLECTION
+        </button>
+      </div>
+
+      <div class="car-controls">
+        <button id="rotateBtn">360° ROTATE</button>
+        <button id="lightBtn">HEADLIGHTS ON</button>
+      </div>
+
+      <div class="hero-footer">
+        <span>01 / 20</span>
+        <span>ROLLS-ROYCE PHANTOM</span>
+        <span>SCROLL TO DISCOVER ↓</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
