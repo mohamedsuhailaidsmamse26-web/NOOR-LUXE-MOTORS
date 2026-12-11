@@ -41,7 +41,7 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
 // This watches elements and adds "reveal" class when they enter the screen
 
 const revealElements = document.querySelectorAll(
-  ".section-header, .car-card, .about-content"
+  ".section-header, .car-card, .about-content, .founder-content"
 );
 
 const revealObserver = new IntersectionObserver(
