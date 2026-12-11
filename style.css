@@ -807,3 +807,126 @@ ul {
 }
 
 /* ===== FOUNDER SECTION ENDS HERE ===== */
+/* ===== PERFORMANCE / WIREFRAME SECTION ===== */
+.performance-section {
+  padding: 100px 6% 120px;
+  background: radial-gradient(ellipse at center, #141414 0%, #0a0a0a 75%);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* ---- Car Wireframe SVG ---- */
+.wireframe-wrap {
+  max-width: 800px;
+  margin: 50px auto 70px;
+}
+
+.car-outline {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* The magic that makes the car "draw itself" */
+.draw-path {
+  stroke: var(--color-gold);
+  stroke-width: 2;
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  transition: stroke-dashoffset 2.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.wheel {
+  stroke-width: 2.5;
+}
+
+.car-outline.drawn .draw-path {
+  stroke-dashoffset: 0;
+}
+
+/* Subtle glow pulsing once drawn */
+.car-outline.drawn path,
+.car-outline.drawn circle {
+  filter: drop-shadow(0 0 6px rgba(201, 162, 75, 0.5));
+}
+
+/* ---- Speedometer Gauges ---- */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+.stat-gauge {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+
+.gauge-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gauge-bg {
+  fill: none;
+  stroke: rgba(201, 162, 75, 0.12);
+  stroke-width: 6;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 327; /* 2 * PI * 52 */
+  stroke-dashoffset: 327;
+  transition: stroke-dashoffset 2s cubic-bezier(0.65, 0, 0.35, 1);
+  filter: drop-shadow(0 0 8px rgba(201, 162, 75, 0.7));
+}
+
+.gauge-ring.filled .gauge-fill {
+  stroke-dashoffset: 40; /* leaves a small gap, like a real gauge */
+}
+
+.gauge-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.gauge-number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--color-white);
+  text-shadow: 0 0 12px rgba(201, 162, 75, 0.6);
+}
+
+.gauge-label {
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  color: var(--color-silver);
+  margin-top: 4px;
+  max-width: 110px;
+}
+
+@media (max-width: 600px) {
+  .stats-row {
+    gap: 30px;
+  }
+  .stat-gauge {
+    width: 130px;
+    height: 130px;
+  }
+  .gauge-number {
+    font-size: 1.5rem;
+  }
+}
+
+/* ===== PERFORMANCE SECTION ENDS HERE ===== */
