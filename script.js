@@ -371,3 +371,60 @@ tiltCards.forEach((card) => {
 });
 
 // ===== PART 5 ENDS HERE — script.js COMPLETE ===== //
+// ===== PERFORMANCE SECTION: WIREFRAME DRAW + GAUGE COUNT-UP =====
+
+const performanceSection = document.getElementById("performance");
+const carOutline = document.querySelector(".car-outline");
+const gaugeRings = document.querySelectorAll(".gauge-ring");
+const gaugeNumbers = document.querySelectorAll(".gauge-number");
+
+let performanceAnimated = false; // runs only once
+
+function animateGaugeNumber(el) {
+  const target = parseFloat(el.getAttribute("data-target"));
+  const isDecimal = el.getAttribute("data-decimal") === "true";
+  let current = 0;
+  const duration = 2000; // 2 seconds
+  const stepTime = 25;
+  const steps = duration / stepTime;
+  const increment = target / steps;
+
+  const counter = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(counter);
+    }
+    el.textContent = isDecimal ? current.toFixed(1) : Math.floor(current);
+  }, stepTime);
+}
+
+const performanceObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && !performanceAnimated) {
+        performanceAnimated = true;
+
+        // 1. Draw the car wireframe
+        carOutline.classList.add("drawn");
+
+        // 2. Fill the gauge rings (after a short delay, so it feels sequential)
+        setTimeout(() => {
+          gaugeRings.forEach((ring) => ring.classList.add("filled"));
+        }, 800);
+
+        // 3. Count up the numbers (same time as gauges filling)
+        setTimeout(() => {
+          gaugeNumbers.forEach((num) => animateGaugeNumber(num));
+        }, 800);
+      }
+    });
+  },
+  { threshold: 0.3 }
+);
+
+if (performanceSection) {
+  performanceObserver.observe(performanceSection);
+}
+
+// ===== PERFORMANCE SECTION LOGIC ENDS HERE =====
