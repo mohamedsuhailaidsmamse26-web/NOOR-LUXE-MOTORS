@@ -739,3 +739,71 @@ ul {
 }
 
 /* ===== PART 6 ENDS HERE ===== */
+/* ===== FOUNDER SECTION ===== */
+.founder {
+  padding: 120px 6%;
+  background: var(--color-black);
+  text-align: center;
+}
+
+.founder-content {
+  max-width: 700px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.founder-content.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.founder-image-wrap {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 36px auto 30px;
+  border: 2px solid var(--color-gold);
+  box-shadow: 0 0 40px rgba(201, 162, 75, 0.35);
+  transition: box-shadow 0.5s ease, transform 0.5s ease;
+}
+
+.founder-image-wrap:hover {
+  box-shadow: 0 0 60px rgba(201, 162, 75, 0.6);
+  transform: scale(1.04);
+}
+
+.founder-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.founder-name {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--color-white);
+  margin-bottom: 6px;
+}
+
+.founder-role {
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  color: var(--color-gold);
+  margin-bottom: 26px;
+}
+
+.founder-quote {
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--color-silver);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ===== FOUNDER SECTION ENDS HERE ===== */
